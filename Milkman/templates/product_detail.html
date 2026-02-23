@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - MilkMan{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card product-card">
+                <div class="product-image" style="height: 300px;">
+                    <i class="fas fa-bottle-water"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h2>{{ product.name }}</h2>
+                    <p class="text-muted">
+                        <i class="fas fa-folder"></i> {{ product.category.name }}
+                    </p>
+
+                    <hr>
+
+                    <h5 class="text-primary">₹{{ product.price }}</h5>
+                    <p class="lead">{{ product.quantity }} {{ product.unit }}</p>
+
+                    <hr>
+
+                    <p>{{ product.description }}</p>
+
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted"><i class="fas fa-user"></i> By Milkman</small>
+                            <p class="h6">
+                                <a href="{% url 'milkman_detail' product.milkman.id %}">{{ product.milkman.name }}</a>
+                            </p>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted"><i class="fas fa-clock"></i> Delivery Time</small>
+                            <p class="h6">{{ product.delivery_time }}</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-calendar-alt"></i> Available: {{ product.availability_days }}
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'create_subscription' product.id %}" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-cart-plus"></i> Subscribe Now
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-primary btn-lg w-100">
+                            Login to Subscribe
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

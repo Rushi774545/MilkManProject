@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ milkman.name }} - MilkMan{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <!-- Milkman Header -->
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h2>{{ milkman.name }}</h2>
+                            <p class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ milkman.city }}, {{ milkman.state }}
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            {% if milkman.is_verified %}
+                                <span class="badge badge-available"><i class="fas fa-check-circle"></i> Verified</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted"><i class="fas fa-phone"></i> Phone</small>
+                            <p class="h6">{{ milkman.phone }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted"><i class="fas fa-envelope"></i> Email</small>
+                            <p class="h6">{{ milkman.email }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted"><i class="fas fa-cubes"></i> Products</small>
+                            <p class="h6">{{ products.count }} Available</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted"><i class="fas fa-users"></i> Customers</small>
+                            <p class="h6">{{ milkman.total_customers }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-muted"><i class="fas fa-star"></i> Rating</small>
+                        <div>
+                            <span class="text-warning">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= avg_rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+                            <span class="text-muted">({{ avg_rating|floatformat:1 }} / 5)</span>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <p><strong>Address:</strong><br>{{ milkman.address }}</p>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'add_review' milkman.id %}" class="btn btn-primary">
+                            <i class="fas fa-star"></i> Write Review
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center p-4">
+                    <h5>Quick Stats</h5>
+                    <hr>
+                    <div class="mb-4">
+                        <div style="font-size: 2.5rem; color: var(--primary-color);">{{ products.count }}</div>
+                        <small class="text-muted">Products Available</small>
+                    </div>
+                    <div class="mb-4">
+                        <div style="font-size: 2.5rem; color: var(--warning-color);">{{ reviews.count }}</div>
+                        <small class="text-muted">Customer Reviews</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <h3 class="mb-4">Available Products</h3>
+    {% if products %}
+        <div class="row mb-5">
+            {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card product-card h-100">
+                    <div class="product-image">
+                        <i class="fas fa-bottle-water"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted small">{{ product.description|truncatewords:15 }}</p>
+                        
+                        <div class="row text-center mb-2">
+                            <div class="col-6">
+                                <small class="text-muted">Price</small>
+                                <div class="h5 mb-0 text-primary">₹{{ product.price }}</div>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Qty</small>
+                                <div class="h5 mb-0">{{ product.quantity|floatformat:0 }}</div>
+                            </div>
+                        </div>
+                        <small class="text-muted">{{ product.unit }}</small>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{% url 'product_detail' product.id %}" class="btn btn-sm btn-primary w-100">
+                            Subscribe Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">No products available from this milkman.</div>
+    {% endif %}
+
+    <!-- Reviews -->
+    <h3 class="mb-4">Customer Reviews</h3>
+    {% if reviews %}
+        {% for review in reviews %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6>{{ review.customer.name }}</h6>
+                        <div class="text-warning mb-2">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= review.rating %}
+                                    <i class="fas fa-star"></i>
+                                {% else %}
+                                    <i class="far fa-star"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="card-text">{{ review.review_text }}</p>
+                    </div>
+                    <small class="text-muted">{{ review.created_at|date:"d M Y" }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">No reviews yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

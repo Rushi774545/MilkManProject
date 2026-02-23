@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Choose Role - Register - MilkMan{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <div class="text-center mb-5">
+                <h2>Choose Your Role</h2>
+                <p class="text-muted">Tell us what you are, and we'll help you get started</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100" style="cursor: pointer; border: 2px solid transparent; transition: all 0.3s ease;" 
+                         onmouseover="this.style.borderColor='var(--primary-color)'; this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.borderColor='transparent'; this.style.transform='scale(1)'">
+                        <div class="card-body p-5 text-center">
+                            <i class="fas fa-user-tie" style="font-size: 4rem; color: var(--primary-color);"></i>
+                            <h3 class="mt-4 mb-3">Milkman/Supplier</h3>
+                            <p class="text-muted mb-4">
+                                Expand your dairy business. List your products, manage subscriptions, and reach more customers.
+                            </p>
+                            <form method="post" class="d-inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="role" value="milkman">
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    Continue as Milkman
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100" style="cursor: pointer; border: 2px solid transparent; transition: all 0.3s ease;"
+                         onmouseover="this.style.borderColor='var(--secondary-color)'; this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.borderColor='transparent'; this.style.transform='scale(1)'">
+                        <div class="card-body p-5 text-center">
+                            <i class="fas fa-user-shopping-cart" style="font-size: 4rem; color: var(--secondary-color);"></i>
+                            <h3 class="mt-4 mb-3">Customer</h3>
+                            <p class="text-muted mb-4">
+                                Get fresh dairy products delivered to your doorstep. Subscribe to your favorite products.
+                            </p>
+                            <form method="post" class="d-inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="role" value="customer">
+                                <button type="submit" class="btn btn-secondary btn-lg w-100">
+                                    Continue as Customer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="text-muted">Already have an account? 
+                    <a href="{% url 'login' %}" class="text-primary fw-bold">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

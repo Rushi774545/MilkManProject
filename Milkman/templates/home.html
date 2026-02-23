@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - MilkMan{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero">
+    <div class="container">
+        <h1>Fresh Dairy at Your Doorstep</h1>
+        <p>Connect with local milkmen and subscribe to fresh dairy products</p>
+        <a href="{% url 'browse_milkmen' %}" class="btn btn-primary btn-lg me-2">
+            <i class="fas fa-th-large"></i> Browse Milkmen
+        </a>
+        <a href="{% url 'products_list' %}" class="btn btn-light btn-lg">
+            <i class="fas fa-shopping-bag"></i> View Products
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Categories Section -->
+    {% if categories %}
+    <section class="mb-5">
+        <h2 class="mb-4">Shop by Category</h2>
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <div class="product-image">
+                        {{ category.icon }}
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text text-muted">{{ category.description|truncatewords:10 }}</p>
+                        <a href="{% url 'products_list' %}?category={{ category.id }}" class="btn btn-sm btn-primary">
+                            Browse
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Featured Products -->
+    {% if featured_products %}
+    <section class="mb-5">
+        <h2 class="mb-4">Featured Products</h2>
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card product-card h-100">
+                    <div class="product-image">
+                        <i class="fas fa-bottle-water"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted small">{{ product.description|truncatewords:15 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5 mb-0">₹{{ product.price }}</span>
+                            <span class="badge badge-custom">{{ product.quantity }} {{ product.unit }}</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <small class="text-muted">By: {{ product.milkman.name }}</small>
+                        <br>
+                        <a href="{% url 'product_detail' product.id %}" class="btn btn-sm btn-primary w-100 mt-2">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Featured Milkmen -->
+    {% if milkmen %}
+    <section class="mb-5">
+        <h2 class="mb-4">Top Milkmen</h2>
+        <div class="row">
+            {% for milkman in milkmen %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-user-circle text-primary"></i> {{ milkman.name }}
+                        </h5>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ milkman.city }}, {{ milkman.state }}
+                            </small>
+                        </p>
+                        <div class="mb-2">
+                            {% if milkman.avg_rating %}
+                                <span class="text-warning">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= milkman.avg_rating %}
+                                            <i class="fas fa-star star"></i>
+                                        {% else %}
+                                            <i class="far fa-star star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                                <span class="text-muted">({{ milkman.avg_rating|floatformat:1 }})</span>
+                            {% endif %}
+                        </div>
+                        <p class="card-text">
+                            <small>
+                                <i class="fas fa-phone text-success"></i> {{ milkman.phone }}<br>
+                                <i class="fas fa-cubes text-info"></i> {{ milkman.product_count }} Products
+                            </small>
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{% url 'milkman_detail' milkman.id %}" class="btn btn-sm btn-primary w-100">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- CTA Section -->
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body p-5 text-center">
+                        <i class="fas fa-user-tie" style="font-size: 3rem; color: var(--primary-color);"></i>
+                        <h4 class="mt-3 mb-2">Are you a Milkman?</h4>
+                        <p class="text-muted">Join our platform to expand your business and reach more customers.</p>
+                        <a href="{% url 'register_milkman' %}" class="btn btn-primary">
+                            Register as Milkman
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body p-5 text-center">
+                        <i class="fas fa-user-shopping-cart" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                        <h4 class="mt-3 mb-2">Are you a Customer?</h4>
+                        <p class="text-muted">Subscribe to fresh dairy products and get them delivered to your doorstep.</p>
+                        <a href="{% url 'register_customer' %}" class="btn btn-secondary">
+                            Register as Customer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Subscription - MilkMan{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h4 class="mb-0"><i class="fas fa-calendar-plus text-primary"></i> Create Subscription</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-info">
+                        <strong>Product:</strong> {{ product.name }}<br>
+                        <strong>Price:</strong> ₹{{ product.price }} per unit
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.frequency.id_for_label }}" class="form-label">Delivery Frequency *</label>
+                            {{ form.frequency }}
+                            {% if form.frequency.errors %}
+                                <div class="alert alert-danger small mt-1">{{ form.frequency.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.quantity.id_for_label }}" class="form-label">Quantity per Delivery *</label>
+                            {{ form.quantity }}
+                            {% if form.quantity.errors %}
+                                <div class="alert alert-danger small mt-1">{{ form.quantity.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3" id="custom_days_div" style="display:none;">
+                            <label for="{{ form.custom_days.id_for_label }}" class="form-label">Custom Days</label>
+                            {{ form.custom_days }}
+                            <small class="text-muted">e.g., Monday,Wednesday,Friday</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.start_date.id_for_label }}" class="form-label">Start Date *</label>
+                            {{ form.start_date }}
+                            {% if form.start_date.errors %}
+                                <div class="alert alert-danger small mt-1">{{ form.start_date.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.end_date.id_for_label }}" class="form-label">End Date</label>
+                            {{ form.end_date }}
+                            <small class="text-muted">Leave blank for continuous subscription</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-check-circle"></i> Create Subscription
+                        </button>
+                        <a href="{% url 'product_detail' product.id %}" class="btn btn-secondary btn-lg w-100 mt-2">
+                            Cancel
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('id_frequency').addEventListener('change', function() {
+        const customDaysDiv = document.getElementById('custom_days_div');
+        if (this.value === 'CUSTOM') {
+            customDaysDiv.style.display = 'block';
+        } else {
+            customDaysDiv.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}

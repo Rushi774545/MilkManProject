@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - MilkMan{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <h2 class="mb-4"><i class="fas fa-shopping-cart text-primary"></i> My Orders</h2>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Delivery Date</th>
+                        <th>Status</th>
+                        <th>Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.customer.name }}</td>
+                        <td>{{ order.product.name }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>{{ order.delivery_date }}</td>
+                        <td>
+                            <span class="badge {% if order.status == 'DELIVERED' %}bg-success{% elif order.status == 'OUT_FOR_DELIVERY' %}bg-info{% elif order.status == 'CANCELLED' %}bg-danger{% else %}bg-warning{% endif %}">
+                                {{ order.status }}
+                            </span>
+                        </td>
+                        <td>₹{{ order.total_price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> No orders yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

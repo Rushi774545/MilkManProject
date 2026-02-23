@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancel Subscription - MilkMan{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-white">
+                    <h4 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Cancel Subscription</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-warning">
+                        You are about to cancel your subscription. Any remaining amount will not be refunded.
+                    </div>
+
+                    <div class="card mb-4" style="background-color: #f8f9fa;">
+                        <div class="card-body">
+                            <h6>{{ subscription.product.name }}</h6>
+                            <p class="mb-1 text-muted">By: {{ subscription.milkman.name }}</p>
+                            <p class="mb-0 text-muted">Frequency: {{ subscription.frequency }}</p>
+                        </div>
+                    </div>
+
+                    <p><strong>Total Amount:</strong> ₹{{ subscription.total_amount }}</p>
+                    <p><strong>Amount Paid:</strong> ₹{{ subscription.amount_paid }}</p>
+                    <p><strong>Balance:</strong> ₹{{ subscription.total_amount|add:"-"|add:subscription.amount_paid }}</p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg flex-grow-1">
+                                <i class="fas fa-times-circle"></i> Cancel Subscription
+                            </button>
+                            <a href="{% url 'customer_subscriptions' %}" class="btn btn-secondary btn-lg flex-grow-1">
+                                <i class="fas fa-arrow-left"></i> Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
